@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Pricing Prediction System</title>
+    <meta name="description" content="ML-powered dynamic pricing recommendation dashboard for e-commerce sellers">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="bg-particles" id="bgParticles"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="url(#logo-gradient)" />
+                        <path d="M8 16L14 10L20 16L26 10" stroke="white" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M8 22L14 16L20 22L26 16" stroke="rgba(255,255,255,0.5)" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <defs>
+                            <linearGradient id="logo-gradient" x1="0" y1="0" x2="32" y2="32">
+                                <stop stop-color="#6366f1" />
+                                <stop offset="1" stop-color="#a855f7" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Dynamic Pricing</h1>
+                    <span class="logo-subtitle">ML-Powered Price Optimization</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="status-badge" id="modelStatus">
+                    <span class="status-dot"></span>
+                    <span>Loading model...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Model Metrics -->
+        <section class="metrics-section" id="metricsSection">
+            <div class="section-header">
+                <h2>Model Performance</h2>
+                <span class="section-badge">Real-time Metrics</span>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-card metric-r2">
+                    <div class="metric-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                        </svg>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-label">R2 Score</span>
+                        <span class="metric-value" id="metricR2">&mdash;</span>
+                    </div>
+                    <div class="metric-bar">
+                        <div class="metric-bar-fill" id="r2Bar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="metric-card metric-mae">
+                    <div class="metric-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 20V10M18 20V4M6 20v-4" />
+                        </svg>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-label">Mean Abs. Error</span>
+                        <span class="metric-value" id="metricMAE">&mdash;</span>
+                    </div>
+                </div>
+                <div class="metric-card metric-rmse">
+                    <div class="metric-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 6v6l4 2" />
+                        </svg>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-label">RMSE</span>
+                        <span class="metric-value" id="metricRMSE">&mdash;</span>
+                    </div>
+                </div>
+                <div class="metric-card metric-type">
+                    <div class="metric-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                            <line x1="8" y1="21" x2="16" y2="21" />
+                            <line x1="12" y1="17" x2="12" y2="21" />
+                        </svg>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-label">Model Type</span>
+                        <span class="metric-value metric-value-sm" id="metricType">&mdash;</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+            <!-- Prediction Form -->
+            <section class="prediction-section glass-card">
+                <div class="section-header">
+                    <h2>Price Prediction</h2>
+                    <span class="section-badge">Enter Product Details</span>
+                </div>
+
+                <form id="predictionForm" class="prediction-form">
+                    <div class="form-group-header">
+                        <span class="form-group-icon">&#128230;</span>
+                        <span>Product Information</span>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" name="category_encoded">
+                                <option value="3">Kurta</option>
+                                <option value="5">Set</option>
+                                <option value="8">Western Dress</option>
+                                <option value="7">Top</option>
+                                <option value="0">Blouse</option>
+                                <option value="1">Bottom</option>
+                                <option value="2">Ethnic Dress</option>
+                                <option value="6">Saree</option>
+                                <option value="4">Dupatta</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="size">Primary Size</label>
+                            <select id="size" name="size_encoded">
+                                <option value="0">XS</option>
+                                <option value="1">S</option>
+                                <option value="2">M</option>
+                                <option value="3" selected>L</option>
+                                <option value="4">XL</option>
+                                <option value="5">XXL</option>
+                                <option value="6">XXXL</option>
+                                <option value="3">Free Size</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" name="weight" value="0.3" step="0.1" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="season">Season</label>
+                            <select id="season" name="season_encoded">
+                                <option value="0">Winter</option>
+                                <option value="1">Spring</option>
+                                <option value="2" selected>Summer</option>
+                                <option value="3">Fall</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group-header">
+                        <span class="form-group-icon">&#128176;</span>
+                        <span>Pricing & Competition</span>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="amazonMRP">Amazon MRP (Rs.)</label>
+                            <input type="number" id="amazonMRP" name="amazon_mrp" value="2295" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="avgCompetitor">Avg Competitor MRP (Rs.)</label>
+                            <input type="number" id="avgCompetitor" name="avg_competitor_mrp" value="2200" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="minCompetitor">Min Competitor MRP (Rs.)</label>
+                            <input type="number" id="minCompetitor" name="min_competitor_mrp" value="2100" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="maxCompetitor">Max Competitor MRP (Rs.)</label>
+                            <input type="number" id="maxCompetitor" name="max_competitor_mrp" value="2295" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="discountAmt">Discount Amount (Rs.)</label>
+                            <input type="number" id="discountAmt" name="discount_amount" value="117" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="discountPct">Discount %</label>
+                            <input type="number" id="discountPct" name="discount_pct" value="5.1" step="0.1" min="0"
+                                max="100">
+                        </div>
+                    </div>
+
+                    <div class="form-group-header">
+                        <span class="form-group-icon">&#128200;</span>
+                        <span>Sales & Inventory</span>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="unitsSold">Total Units Sold</label>
+                            <input type="number" id="unitsSold" name="total_units_sold" value="50" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="numOrders">Number of Orders</label>
+                            <input type="number" id="numOrders" name="num_orders" value="30" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="totalStock">Category Total Stock</label>
+                            <input type="number" id="totalStock" name="total_stock" value="500" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="numSkus">Number of SKUs</label>
+                            <input type="number" id="numSkus" name="num_skus" value="100" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="b2bRatio">B2B Ratio (0-1)</label>
+                            <input type="number" id="b2bRatio" name="b2b_ratio" value="0.05" step="0.01" min="0"
+                                max="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="fulfilment">Fulfilment</label>
+                            <select id="fulfilment" name="fulfilment_encoded">
+                                <option value="0">Amazon FBA</option>
+                                <option value="1" selected>Easy Ship (Merchant)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="predict-btn" id="predictBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg>
+                        <span>Get Optimal Price</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Result Section -->
+            <section class="result-section">
+                <div class="result-card glass-card" id="resultCard">
+                    <div class="result-placeholder" id="resultPlaceholder">
+                        <div class="result-placeholder-icon">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5" opacity="0.3">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                            </svg>
+                        </div>
+                        <p>Enter product details and click<br><strong>"Get Optimal Price"</strong> to see predictions
+                        </p>
+                    </div>
+
+                    <div class="result-content" id="resultContent" style="display: none;">
+                        <div class="result-header">
+                            <h3>Recommended Price</h3>
+                            <span class="result-badge">AI Prediction</span>
+                        </div>
+                        <div class="result-price-container">
+                            <span class="result-currency">Rs.</span>
+                            <span class="result-price" id="resultPrice">0.00</span>
+                        </div>
+                        <div class="result-details" id="resultDetails"></div>
+                    </div>
+                </div>
+
+                <!-- Sample Products -->
+                <div class="products-card glass-card">
+                    <div class="section-header">
+                        <h2>Sample Products</h2>
+                        <button class="refresh-btn" id="refreshProducts" title="Refresh products">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="23 4 23 10 17 10" />
+                                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="products-list" id="productsList">
+                        <div class="loading-indicator">Loading products...</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Dynamic Pricing Prediction System &bull; Powered by Scikit-learn & Flask &bull; Kaggle E-Commerce Dataset</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

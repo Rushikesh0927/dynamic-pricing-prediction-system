@@ -1,0 +1,25 @@
+feature,importance
+cat_total_stock,0.2446637
+cat_num_skus,0.23187341
+category_encoded,0.16518065
+cat_avg_stock,0.14983177
+competitiveness_index,0.09682324
+cat_Amazon MRP,0.015428843
+num_orders,0.015007934
+fulfilment_encoded,0.011503988
+season_encoded,0.01088131
+avg_qty_per_order,0.010208005
+cat_avg_competitor_mrp,0.009887086
+size_encoded,0.008841293
+orders_per_variant,0.008645276
+total_units_sold,0.006894856
+b2b_ratio,0.0050432594
+demand_score,0.0039975652
+cat_min_competitor_mrp,0.003015973
+inventory_ratio,0.0022718098
+cat_max_competitor_mrp,0.0
+cat_Weight,0.0
+cat_mrp_spread,0.0
+cat_price_diff_vs_competitors,0.0
+cat_discount_amount,0.0
+cat_discount_pct,0.0

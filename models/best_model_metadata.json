@@ -1,0 +1,35 @@
+{
+  "model_name": "best_model",
+  "feature_columns": [
+    "total_units_sold",
+    "num_orders",
+    "avg_qty_per_order",
+    "b2b_ratio",
+    "cat_Amazon MRP",
+    "cat_avg_competitor_mrp",
+    "cat_min_competitor_mrp",
+    "cat_max_competitor_mrp",
+    "cat_mrp_spread",
+    "cat_price_diff_vs_competitors",
+    "cat_discount_amount",
+    "cat_discount_pct",
+    "cat_Weight",
+    "cat_total_stock",
+    "cat_avg_stock",
+    "cat_num_skus",
+    "demand_score",
+    "inventory_ratio",
+    "competitiveness_index",
+    "orders_per_variant",
+    "category_encoded",
+    "season_encoded",
+    "fulfilment_encoded",
+    "size_encoded"
+  ],
+  "metrics": {
+    "mae": 92.24,
+    "rmse": 148.04,
+    "r2": 0.6245
+  },
+  "model_type": "XGBRegressor"
+}
